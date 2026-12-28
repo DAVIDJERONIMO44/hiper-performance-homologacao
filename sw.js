@@ -1,6 +1,6 @@
-// HIPER PERFORMANCE v1.3. Only public shell files are cached.
+// HIPER PERFORMANCE v1.4. Only public shell files are cached.
 // Imported training plans and backups remain exclusively in the device's IndexedDB.
-const CACHE = 'hiper-homologacao-shell-v1.3.0';
+const CACHE = 'hiper-homologacao-shell-v1.4.0';
 const SCOPE = self.registration.scope;
 const SHELL = ['','index.html','app.js','style.css','manifest.webmanifest','icon-192.png','icon-512.png'];
 self.addEventListener('install', event => {
