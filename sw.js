@@ -1,5 +1,5 @@
-// HIPER PERFORMANCE v1.4.1 — public application shell only; never touches IndexedDB.
-const VERSION = '1.4.1';
+// HIPER PERFORMANCE v1.5 — public application shell only; never touches IndexedDB.
+const VERSION = '1.5';
 const CACHE = 'hiper-homologacao-shell-v'+VERSION;
 const SCOPE = self.registration.scope;
 const absolute = path => new URL(path,SCOPE).href;
@@ -48,3 +48,4 @@ self.addEventListener('fetch',event=>{
   }
   // Other requests, including imported private backups, are not cached.
 });
+
