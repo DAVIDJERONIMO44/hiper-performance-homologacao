@@ -1,5 +1,5 @@
-// HIPER PERFORMANCE v1.5 — public application shell only; never touches IndexedDB.
-const VERSION = '1.5';
+// HIPER PERFORMANCE v1.5.1 — public application shell only; never touches IndexedDB.
+const VERSION = '1.5.1';
 const CACHE = 'hiper-homologacao-shell-v'+VERSION;
 const SCOPE = self.registration.scope;
 const absolute = path => new URL(path,SCOPE).href;
