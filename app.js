@@ -1,4 +1,4 @@
-// HIPER PERFORMANCE 1.4 — public application. No copyrighted program content is embedded here.
+// HIPER PERFORMANCE 1.4.1 — public application. No copyrighted program content is embedded here.
 const $ = selector => document.querySelector(selector);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const TYPES = ['total', 'por halter', 'por lado', 'peso corporal'];
@@ -215,4 +215,17 @@ function evolution(){const rows=state.sessions.flatMap(s=>s.exercises.filter(ex=
   $('#metric').onchange=graph;graph();
 }
 render();
-if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(console.error);
+// Always check the worker script on the network; updating the shell never touches IndexedDB.
+if('serviceWorker' in navigator){
+  const wasControlled=!!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'})
+    .then(registration=>registration.update()).catch(console.error);
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{
+    if(!wasControlled||$('#shell-update'))return;
+    const notice=document.createElement('aside');
+    notice.id='shell-update';notice.className='notice';
+    notice.textContent='Atualização do aplicativo disponível. Reabra o aplicativo após concluir o treino.';
+    document.body.prepend(notice);
+  });
+}
+
